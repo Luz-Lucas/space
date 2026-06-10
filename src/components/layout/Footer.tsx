@@ -1,63 +1,57 @@
-const footerLinks = {
-  Services: ["Strategy & Management", "Data & Analytics", "Engineering & Systems", "Financial & Operational"],
-  Organization: ["About Orion", "Our Process", "Become a Member", "Brazil Júnior"],
-  Legal: ["Privacy Policy", "Terms of Engagement", "Accreditation"],
-};
+import { Container } from "@/components/ui/Container";
 
 export function Footer() {
   const year = new Date().getFullYear();
-
   return (
-    <footer className="bg-[var(--bg-primary)] border-t border-[var(--border)]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16">
-        <div className="grid lg:grid-cols-[1.5fr_repeat(3,1fr)] gap-12 mb-16">
-          {/* Brand */}
-          <div>
-            <p className="font-[var(--font-display)] font-semibold text-base tracking-widest uppercase text-[var(--text-primary)] mb-4">
-              Orion<span className="text-[var(--accent)]">.</span>
-            </p>
-            <p className="text-sm font-light text-[var(--text-secondary)] leading-relaxed max-w-xs">
-              A high-performance junior enterprise delivering strategic
-              consulting, analytics, and engineering solutions from within the
-              university ecosystem.
-            </p>
-            <p className="mt-6 text-xs tracking-widest uppercase text-[var(--text-muted)] font-[var(--font-display)]">
-              Brazil Júnior Certified
-            </p>
+    <footer className="relative">
+      <Container className="py-14 flex flex-col md:flex-row md:items-end md:justify-between gap-12">
+
+        {/* Brand block */}
+        <div>
+          <p className="label !text-[var(--text-primary)] !tracking-[0.32em] mb-3">ORION</p>
+          <p className="label">Empresa Júnior · Brazil Júnior Network</p>
+        </div>
+
+        {/* Link columns */}
+        <div className="flex flex-col sm:flex-row gap-12 sm:gap-20">
+          <div className="flex flex-col gap-3">
+            <span className="label !text-[var(--text-primary)]">Navigate</span>
+            {[
+              ["Positioning", "#index"],
+              ["Practice",    "#practice"],
+              ["Enquiry",     "#contact"],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="label !text-[var(--text-secondary)] hover:!text-[var(--text-primary)] transition-colors duration-500"
+              >
+                {label}
+              </a>
+            ))}
           </div>
-
-          {/* Link columns */}
-          {Object.entries(footerLinks).map(([group, links]) => (
-            <div key={group}>
-              <p className="text-xs tracking-widest uppercase font-[var(--font-display)] font-semibold text-[var(--text-muted)] mb-5">
-                {group}
-              </p>
-              <ul className="flex flex-col gap-3" role="list">
-                {links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-sm font-light text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="flex flex-col gap-3">
+            <span className="label !text-[var(--text-primary)]">Connect</span>
+            {[
+              ["LinkedIn",  "#"],
+              ["Instagram", "#"],
+            ].map(([label, href]) => (
+              <a
+                key={href}
+                href={href}
+                className="label !text-[var(--text-secondary)] hover:!text-[var(--text-primary)] transition-colors duration-500"
+              >
+                {label}
+              </a>
+            ))}
+          </div>
         </div>
+      </Container>
 
-        {/* Bottom bar */}
-        <div className="pt-8 border-t border-[var(--border)] flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <p className="text-xs font-light text-[var(--text-muted)]">
-            © {year} Orion Empresa Júnior. All rights reserved.
-          </p>
-          <p className="text-xs font-light text-[var(--text-muted)]">
-            Affiliated with the Federal University of Technology · Brazil Júnior Network
-          </p>
-        </div>
-      </div>
+      <Container className="py-6 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <span className="label">© {year} Orion EJ</span>
+        <span className="label">Accredited · São Paulo, Brazil</span>
+      </Container>
     </footer>
   );
 }

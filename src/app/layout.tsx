@@ -17,13 +17,13 @@ const displayFont = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Orion EJ — Strategic Intelligence, Applied",
+  title: "Orion — Strategic Intelligence, Applied",
   description:
-    "A high-performance junior enterprise connecting university talent with real business delivery. Strategic consulting, engineering, and data solutions.",
+    "A high-performance junior enterprise connecting university talent with real business delivery. Strategy, intelligence, and systems.",
   openGraph: {
-    title: "Orion EJ — Strategic Intelligence, Applied",
+    title: "Orion — Strategic Intelligence, Applied",
     description:
-      "A high-performance junior enterprise connecting university talent with real business delivery.",
+      "Where university rigor meets commercial certainty. Strategy, intelligence, systems.",
     type: "website",
   },
 };
@@ -36,10 +36,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bodyFont.variable} ${displayFont.variable} h-full antialiased`}
+      className={`${bodyFont.variable} ${displayFont.variable} h-full`}
     >
-      <body className="min-h-full bg-[var(--bg-primary)] text-[var(--text-primary)] overflow-x-hidden">
-        <div className="noise-overlay" aria-hidden="true" />
+      <body className="min-h-full bg-[var(--void)] text-[var(--text-primary)] overflow-x-hidden">
         {children}
       </body>
     </html>

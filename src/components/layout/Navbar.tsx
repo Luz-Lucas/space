@@ -1,108 +1,116 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/Button";
+import { motion, AnimatePresence } from "framer-motion";
 
-const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Work", href: "#work" },
-  { label: "Process", href: "#process" },
+const links = [
+  { label: "Index",    href: "#index" },
+  { label: "Practice", href: "#practice" },
+  { label: "Contact",  href: "#contact" },
 ];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen]         = useState(false);
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 48);
-    window.addEventListener("scroll", handler, { passive: true });
-    return () => window.removeEventListener("scroll", handler);
+    const h = () => setScrolled(window.scrollY > 32);
+    window.addEventListener("scroll", h, { passive: true });
+    return () => window.removeEventListener("scroll", h);
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+    <motion.header
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-700 ${
         scrolled
-          ? "bg-[rgba(8,12,16,0.92)] backdrop-blur-md border-b border-[var(--border)]"
-          : "bg-transparent"
+          ? "bg-[rgba(0,0,7,0.72)] backdrop-blur-2xl border-b border-[var(--line)]"
+          : ""
       }`}
     >
-      <nav
-        className="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex items-center justify-between"
-        aria-label="Main navigation"
-      >
+      <div className="max-w-[1600px] mx-auto px-6 md:px-10 lg:px-16 h-[64px] flex items-center justify-between">
+
         {/* Wordmark */}
         <a
           href="#"
-          className="font-[var(--font-display)] font-semibold text-base tracking-widest uppercase text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors"
+          className="label !text-[var(--text-primary)] !tracking-[0.32em] hover:!text-[var(--silver)] transition-colors duration-500"
         >
-          Orion<span className="text-[var(--accent)]">.</span>
+          ORION
         </a>
 
-        {/* Desktop links */}
-        <ul className="hidden md:flex items-center gap-8" role="list">
-          {navLinks.map(({ label, href }) => (
-            <li key={href}>
-              <a
-                href={href}
-                className="text-sm font-[var(--font-display)] font-medium tracking-wide text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-              >
-                {label}
-              </a>
-            </li>
+        {/* Desktop nav */}
+        <nav className="hidden md:flex items-center gap-12" aria-label="Primary">
+          {links.map(({ label, href }) => (
+            <a
+              key={href}
+              href={href}
+              className="label hover:!text-[var(--text-primary)] transition-colors duration-500"
+            >
+              {label}
+            </a>
           ))}
-        </ul>
+        </nav>
 
-        {/* CTA */}
-        <div className="hidden md:flex items-center gap-3">
-          <Button variant="secondary" size="sm">
-            Contact
-          </Button>
-        </div>
+        {/* Desktop CTA */}
+        <a
+          href="#contact"
+          className="hidden md:block label !text-[var(--text-muted)] hover:!text-[var(--text-primary)] transition-colors duration-500"
+        >
+          [ Enquire ]
+        </a>
 
-        {/* Mobile toggle */}
+        {/* Mobile burger */}
         <button
-          className="md:hidden w-8 h-8 flex flex-col items-center justify-center gap-1.5"
+          className="md:hidden flex flex-col justify-center gap-[5px] p-2 -mr-2"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
         >
           <span
-            className={`block h-px bg-[var(--text-primary)] transition-all duration-300 ${open ? "w-5 rotate-45 translate-y-[5px]" : "w-5"}`}
+            className={`block w-[18px] h-px bg-[var(--text-primary)] transition-all duration-300 origin-center ${
+              open ? "rotate-45 translate-y-[6px]" : ""
+            }`}
           />
           <span
-            className={`block h-px bg-[var(--text-primary)] transition-all duration-300 ${open ? "w-0 opacity-0" : "w-4"}`}
+            className={`block w-[18px] h-px bg-[var(--text-primary)] transition-all duration-300 ${
+              open ? "opacity-0" : ""
+            }`}
           />
           <span
-            className={`block h-px bg-[var(--text-primary)] transition-all duration-300 ${open ? "w-5 -rotate-45 -translate-y-[5px]" : "w-5"}`}
+            className={`block w-[18px] h-px bg-[var(--text-primary)] transition-all duration-300 origin-center ${
+              open ? "-rotate-45 -translate-y-[6px]" : ""
+            }`}
           />
         </button>
-      </nav>
+      </div>
 
-      {/* Mobile menu */}
-      {open && (
-        <div className="md:hidden bg-[rgba(8,12,16,0.98)] backdrop-blur-md border-t border-[var(--border)] px-6 py-6">
-          <ul className="flex flex-col gap-5" role="list">
-            {navLinks.map(({ label, href }) => (
-              <li key={href}>
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden overflow-hidden bg-[rgba(0,0,7,0.95)] backdrop-blur-2xl border-t border-[var(--line)]"
+          >
+            <nav className="flex flex-col gap-7 px-6 py-10" aria-label="Mobile">
+              {links.map(({ label, href }) => (
                 <a
+                  key={href}
                   href={href}
                   onClick={() => setOpen(false)}
-                  className="text-sm font-[var(--font-display)] font-medium tracking-wide text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                  className="label !text-[15px] !tracking-[0.2em] !text-[var(--text-secondary)] hover:!text-[var(--text-primary)] transition-colors"
                 >
                   {label}
                 </a>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6">
-            <Button variant="secondary" size="sm" className="w-full">
-              Contact
-            </Button>
-          </div>
-        </div>
-      )}
-    </header>
+              ))}
+            </nav>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }
